@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# React + Nginx Dockerized Lab
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a technical demonstration of a **modern web application deployment workflow**. It features a **React** frontend served by a high-performance **Nginx** server, fully containerized using **Docker**.
 
-## Available Scripts
+## 🐳 Key Features
 
-In the project directory, you can run:
+- **Multi-stage Build**: Optimized Docker image size by separating the build environment (`Node.js`) from the production environment (`Nginx`).
+- **High Performance & Security**: 
+  - Uses **Nginx** to serve static assets, ensuring low latency and high scalability.
+  - Acts as a **Reverse Proxy**, providing a robust security layer that hides backend infrastructure details and helps to mitigate DDoS attacks.
+- **Infrastructure as Code**: All environment configurations are version-controlled via `Dockerfile` and `nginx.conf`.
+- **Portability**: Guaranteed to run on any machine with Docker installed, eliminating *"it works on my machine"* issues.
 
-### `npm start`
+## 🛠️ Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **[Docker](https://www.docker.com/)**
+- **Node.js & NPM** (Optional, for local development)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### 1. Clone the repository
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/your-username/react-nginx-docker.git
+cd react-nginx-docker
+```
 
-### `npm run build`
+### 2. Build the Docker Image
+The build command uses the `Dockerfile` to compile the React app and configure the Nginx server:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+docker build -t react-web-app .
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Run the Container
+Map port `8080` on your host machine to port `80` inside the container:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+docker run -d -p 8080:80 --name my-running-app react-web-app
+```
 
-### `npm run eject`
+> **Build Success!** Open your browser and visit: [http://localhost:8080](http://localhost:8080)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📂 Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Dockerfile**: Contains the multi-stage build instructions.
+- **nginx.conf**: Custom Nginx configuration to handle React Router (SPA) routing.
+- **src/**: React source code.
+- **public/**: Static assets.
